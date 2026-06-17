@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Configuración requerida — Gestor de Contraseñas</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: linear-gradient(135deg, #003087 0%, #0050c8 60%, #1a73e8 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 16px 60px rgba(0,0,0,.28);
+      padding: 2.5rem;
+      width: 100%;
+      max-width: 560px;
+    }
+    .icon-wrap {
+      width: 56px; height: 56px;
+      background: #fff3cd;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.2rem;
+    }
+    h1 { font-size: 1.3rem; color: #003087; margin-bottom: .5rem; }
+    p  { color: #6c757d; font-size: .93rem; line-height: 1.6; margin-bottom: 1rem; }
+    .step {
+      background: #f5f6fa;
+      border-left: 4px solid #1a73e8;
+      border-radius: 0 8px 8px 0;
+      padding: .75rem 1rem;
+      margin-bottom: .75rem;
+      font-size: .9rem;
+      color: #343a40;
+    }
+    .step strong { color: #003087; }
+    code {
+      background: #e8f0fe;
+      color: #003087;
+      padding: .1rem .4rem;
+      border-radius: 4px;
+      font-size: .88rem;
+      font-family: "Consolas", monospace;
+    }
+    .footer { margin-top: 1.5rem; font-size: .8rem; color: #adb5bd; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon-wrap">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffc107" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+        <line x1="12" y1="9" x2="12" y2="13"/>
+        <line x1="12" y1="17" x2="12.01" y2="17"/>
+      </svg>
+    </div>
+    <h1>Configuración de Azure AD requerida</h1>
+    <p>
+      La aplicación no puede iniciarse porque las credenciales de Microsoft Entra ID
+      no están configuradas. Sigue estos pasos para completar la configuración:
+    </p>
+
+    <div class="step">
+      <strong>1. Copia el archivo de entorno</strong><br/>
+      Ejecuta en la terminal: <code>cp .env.example .env</code>
+    </div>
+    <div class="step">
+      <strong>2. Edita el archivo <code>.env</code></strong><br/>
+      Rellena los valores de <code>AZURE_TENANT_ID</code>, <code>AZURE_CLIENT_ID</code>,
+      <code>AZURE_CLIENT_SECRET</code>, <code>REDIRECT_URI</code>, <code>SECRET_KEY</code>
+      y <code>ADMIN_IDS</code>.
+    </div>
+    <div class="step">
+      <strong>3. Reinicia la aplicación</strong><br/>
+      Detén el servidor y vuelve a ejecutar: <code>python app.py</code>
+    </div>
+    <div class="step">
+      <strong>4. Registra la URI de redirección en Azure</strong><br/>
+      En el portal de Azure AD, añade la <code>REDIRECT_URI</code> como URI de redirección
+      autorizada en tu registro de aplicación.
+    </div>
+
+    <p class="footer">Consulta el archivo <code>README.md</code> para instrucciones detalladas.</p>
+  </div>
+</body>
+</html>

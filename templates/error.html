@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Error — Gestor de Contraseñas{% endblock %}
+{% block content %}
+<div style="max-width:480px;margin:4rem auto;text-align:center;">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#dc3545" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:56px;height:56px;margin-bottom:1.2rem;">
+    <circle cx="12" cy="12" r="10"/>
+    <line x1="12" y1="8" x2="12" y2="12"/>
+    <line x1="12" y1="16" x2="12.01" y2="16"/>
+  </svg>
+  <h2 style="color:#003087;margin-bottom:.5rem;">{{ error }}</h2>
+  <p style="color:#6c757d;margin-bottom:2rem;">{{ description }}</p>
+  <a href="{{ url_for('index') }}" class="btn btn-primary">Volver al inicio</a>
+</div>
+{% endblock %}
